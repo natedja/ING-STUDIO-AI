@@ -1,0 +1,15 @@
+[2026-11-16 04:09:34] AUDIT 162.158.108.128 login.ok {"actor":"admin"}
+[2026-11-16 04:19:11] ERROR 162.158.108.128 Exception tak tertangani: PDOException: SQLSTATE[HY000] [2002] Connection refused {"at":"Database.php:16"}
+[2026-11-16 05:55:15] AUDIT 172.71.124.87 recreate.fetch {"id":"src_c7a4d2bc94a61d061d1a","url":"https:\/\/www.instagram.com\/reel\/DfyGVl_yCNH\/?utm_source=ig_web_copy_link&exln=NTc4MTIwNjQ2YQ==","actor":"admin"}
+[2026-11-16 06:18:10] ERROR 172.71.124.86 Exception tak tertangani: PDOException: SQLSTATE[HY000] [2002] Connection refused {"at":"Database.php:16"}
+[2026-11-16 06:28:24] AUDIT 172.70.188.59 login.ok {"actor":"timsosmed"}
+[2026-11-16 07:54:32] AUDIT 172.68.82.146 login.ok {"actor":"homeleswow"}
+[2026-11-16 07:55:34] AUDIT 172.68.82.146 recreate.fetch {"id":"src_03a41d174a76999f124e","url":"https:\/\/www.instagram.com\/reel\/DflccDQz1dy\/","actor":"homeleswow"}
+[2026-11-16 08:08:54] AUDIT 172.70.142.34 login.ok {"actor":"admin"}
+[2026-11-16 08:46:11] ERROR 104.22.224.19 Exception tak tertangani: PDOException: SQLSTATE[HY000] [2002] Connection refused {"at":"Database.php:16"}
+[2026-11-16 08:46:11] ERROR 104.22.222.10 Exception tak tertangani: PDOException: SQLSTATE[HY000] [2002] Connection refused {"at":"Database.php:16"}
+[2026-11-16 08:52:02] AUDIT 172.70.142.34 login.ok {"actor":"timsosmed"}
+[2026-11-16 09:47:04] AUDIT 172.68.82.146 recreate.fetch {"id":"src_9994eae762e1a19a77ae","url":"https:\/\/www.instagram.com\/reel\/DflccDQz1dy\/","actor":"homeleswow"}
+[2026-11-16 09:49:03] AUDIT 172.68.82.146 recreate.fetch {"id":"src_4bf7c946a64396eae0dd","url":"https:\/\/www.instagram.com\/reel\/DflccDQz1dy\/","actor":"homeleswow"}
+[2026-11-16 09:50:56] AUDIT 172.68.82.146 recreate.fetch {"id":"src_9f4a085b16f714625331","url":"https:\/\/www.instagram.com\/reel\/DffSaw_sBuJ\/","actor":"homeleswow"}
+[2026-11-16 09:52:03] AUDIT 104.22.66.229 recreate.fetch {"id":"src_1ee362e71d3a5e1fcf1b","url":"https:\/\/www.tiktok.com\/@highticketjake\/video\/7701595364314467597?is_from_webapp=1&sender_device=pc&web_id=7629239955956876821","actor":"admin"}

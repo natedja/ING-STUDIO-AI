@@ -1,0 +1,27 @@
+[2026-10-28 02:44:12] AUDIT 172.71.210.110 login.ok {"actor":"admin"}
+[2026-10-28 02:44:30] AUDIT 172.71.210.110 login.ok {"actor":"admin"}
+[2026-10-28 05:06:16] AUDIT 172.68.211.108 login.ok {"actor":"admin"}
+[2026-10-28 05:09:51] AUDIT 172.68.211.108 logout {"actor":"admin"}
+[2026-10-28 05:50:00] AUDIT 172.70.92.254 login.ok {"actor":"admin"}
+[2026-10-28 06:36:09] AUDIT 162.158.193.134 login.ok {"actor":"admin"}
+[2026-10-28 06:53:03] AUDIT 172.69.89.138 inbox.terima {"id":"64ae82a3","issue":48,"judul":"Wantimpres Jonan Usul Malaysia-Singapura Kerja Sama Tangani ","actor":"analisaas"}
+[2026-10-28 07:04:58] AUDIT 172.69.89.138 inbox.terima {"id":"c955813a","issue":48,"judul":"Wantimpres Jonan Usul Malaysia-Singapura Kerja Sama Tangani ","actor":"analisaas"}
+[2026-10-28 07:09:26] AUDIT 172.69.89.138 inbox.terima {"id":"d8d5678d","issue":48,"judul":"Wantimpres Jonan Usul Malaysia-Singapura Kerja Sama Tangani ","actor":"analisaas"}
+[2026-10-28 08:07:51] AUDIT 172.69.89.138 inbox.terima {"id":"25588163","issue":123,"judul":"Dua tahun Prabowo-Gibran capai swasembada delapan komoditas","actor":"analisaas"}
+[2026-10-28 08:26:02] AUDIT 172.69.89.138 inbox.terima {"id":"35b90e58","issue":123,"judul":"Dua tahun Prabowo-Gibran capai swasembada delapan komoditas","actor":"analisaas"}
+[2026-10-28 08:26:15] AUDIT 172.69.89.138 inbox.terima {"id":"c483d6fd","issue":123,"judul":"Dua tahun Prabowo-Gibran capai swasembada delapan komoditas","actor":"analisaas"}
+[2026-10-28 08:26:36] AUDIT 172.69.89.138 inbox.terima {"id":"6f486b90","issue":420,"judul":"MU kalah dari Bournemouth","actor":"analisaas"}
+[2026-10-28 08:34:00] AUDIT 172.69.89.138 inbox.terima {"id":"03246da1","issue":420,"judul":"MU kalah dari Bournemouth","actor":"analisaas"}
+[2026-10-28 08:37:23] AUDIT 172.70.208.32 login.ok {"actor":"timsosmed"}
+[2026-10-28 08:44:26] AUDIT 172.69.89.138 inbox.terima {"id":"ad8b7916","issue":78,"judul":"Harga emas Antam pada Kamis turun Rp4.000 jadi Rp2,550 juta\/","actor":"analisaas"}
+[2026-10-28 09:12:42] AUDIT 172.69.89.138 inbox.terima {"id":"93615bcb","issue":367,"judul":"Standout Stats | Juventus-Stade Rennais","actor":"analisaas"}
+[2026-10-28 09:45:25] AUDIT 172.71.124.237 login.ok {"actor":"timsosmed"}
+[2026-10-28 09:54:33] AUDIT 104.22.66.155 login.ok {"actor":"admin"}
+[2026-10-28 09:55:46] ERROR 104.22.66.155 oauth threads: [langkah 2: token panjang] HTTP 400: This action requires the threads_basic permission. You must submit for app review, or your user must be in the list of Threads testers.
+[2026-10-28 10:26:50] AUDIT 162.158.106.16 login.ok {"actor":"admin"}
+[2026-10-28 10:43:15] AUDIT 172.69.89.138 inbox.terima {"id":"595d77a7","issue":770,"judul":"Aksi unjuk rasa mahasiswa","actor":"analisaas"}
+[2026-10-28 11:29:44] AUDIT 162.159.98.252 login.ok {"actor":"timsosmed"}
+[2026-10-28 12:09:52] AUDIT 172.69.176.121 login.ok {"actor":"timsosmed"}
+[2026-10-28 17:52:46] AUDIT 104.23.175.53 login.ok {"actor":"timsosmed"}
+[2026-10-28 18:21:56] AUDIT 172.68.164.60 logout {"actor":"timsosmed"}
+[2026-10-28 18:22:00] AUDIT 172.68.164.60 login.ok {"actor":"timsosmed"}

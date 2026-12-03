@@ -1,0 +1,24 @@
+[2026-11-14 01:58:00] AUDIT 104.22.224.19 login.ok {"actor":"admin"}
+[2026-11-14 01:58:51] AUDIT 172.68.164.60 login.ok {"actor":"testestestes"}
+[2026-11-14 02:15:54] ERROR 172.71.124.86 Exception tak tertangani: PDOException: SQLSTATE[HY000] [2002] Connection refused {"at":"Database.php:16"}
+[2026-11-14 02:32:18] ERROR 172.69.176.120 pool api: SQLSTATE[HY000]: General error: 2006 MySQL server has gone away
+[2026-11-14 02:33:16] ERROR 172.69.176.120 Exception tak tertangani: PDOException: SQLSTATE[HY000] [2002] Connection refused {"at":"Database.php:16"}
+[2026-11-14 05:31:08] AUDIT 172.70.93.25 recreate.fetch {"id":"src_622bc3ee426f823f1361","url":"https:\/\/www.instagram.com\/reel\/Dfs5Mipx5ZC\/?utm_source=ig_web_copy_link&mdxt=NTc4MTIwNjQ2YQ==","actor":"admin"}
+[2026-11-14 05:57:23] AUDIT 162.158.170.106 login.ok {"actor":"testestestes"}
+[2026-11-14 07:34:26] AUDIT 162.158.162.3 login.ok {"actor":"timsosmed"}
+[2026-11-14 07:35:00] AUDIT 162.158.162.3 login.ok {"actor":"timsosmed"}
+[2026-11-14 07:35:06] AUDIT 162.158.162.3 login.ok {"actor":"timsosmed"}
+[2026-11-14 07:37:25] AUDIT 172.70.93.24 login.ok {"actor":"admin"}
+[2026-11-14 10:53:49] ERROR 162.158.162.2 Exception tak tertangani: PDOException: SQLSTATE[HY000] [2002] Connection refused {"at":"Database.php:16"}
+[2026-11-14 10:54:14] ERROR 162.158.162.2 Exception tak tertangani: PDOException: SQLSTATE[HY000] [2002] Connection refused {"at":"Database.php:16"}
+[2026-11-14 10:54:20] ERROR 104.22.224.19 Exception tak tertangani: PDOException: SQLSTATE[HY000] [2002] Connection refused {"at":"Database.php:16"}
+[2026-11-14 10:55:59] AUDIT 162.158.162.2 feature.set {"target":"testestestes","feature":"img_enhance","on":true,"actor":"admin"}
+[2026-11-14 10:56:02] AUDIT 162.158.162.2 feature.set {"target":"testestestes","feature":"img_enhance","on":false,"actor":"admin"}
+[2026-11-14 10:56:31] AUDIT 162.158.162.2 styles.set {"target":"homeleswow","styles":["card","neon","outline","sticker","glass","kota"],"actor":"admin"}
+[2026-11-14 10:56:36] AUDIT 162.158.162.2 styles.set {"target":"iqbal","styles":["card","neon","outline","sticker","glass","inversi"],"actor":"admin"}
+[2026-11-14 11:01:20] ERROR 172.70.93.24 Exception tak tertangani: PDOException: SQLSTATE[HY000] [2002] Connection refused {"at":"Database.php:16"}
+[2026-11-14 11:01:47] ERROR 162.158.162.2 Exception tak tertangani: PDOException: SQLSTATE[HY000] [2002] Connection refused {"at":"Database.php:16"}
+[2026-11-14 11:02:21] ERROR 172.70.93.24 Exception tak tertangani: PDOException: SQLSTATE[HY000] [2002] Connection refused {"at":"Database.php:16"}
+[2026-11-14 12:07:51] AUDIT 162.158.107.80 recreate.fetch {"id":"src_628413a206c710a12a32","url":"https:\/\/www.instagram.com\/reel\/DflkMXtSw3k\/?utm_source=ig_web_copy_link&obrf=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA==","actor":"admin"}
+[2026-11-14 12:12:55] AUDIT 104.22.224.19 login.ok {"actor":"timsosmed"}
+[2026-11-14 13:21:32] AUDIT 172.70.142.34 recreate.fetch {"id":"src_dfa1645cffb9ab8eb9e9","url":"https:\/\/www.tiktok.com\/@rzshopora\/video\/7698451404087708948?is_from_webapp=1&sender_device=pc&web_id=7629239955956876821","actor":"admin"}

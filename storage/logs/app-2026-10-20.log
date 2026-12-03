@@ -1,0 +1,16 @@
+[2026-10-20 06:10:30] AUDIT 172.70.108.32 login.gagal {"username":"admin","actor":"-"}
+[2026-10-20 06:10:31] AUDIT 172.70.108.32 login.ok {"actor":"admin"}
+[2026-10-20 06:11:17] AUDIT 172.68.234.57 login.ok {"actor":"tedja"}
+[2026-10-20 06:42:31] AUDIT 172.71.124.237 login.ok {"actor":"admin"}
+[2026-10-20 07:05:36] AUDIT 172.68.234.56 logout {"actor":"admin"}
+[2026-10-20 08:13:39] AUDIT 162.158.88.91 login.ok {"actor":"admin"}
+[2026-10-20 09:02:02] AUDIT 104.22.193.37 logout {"actor":"admin"}
+[2026-10-20 09:02:16] AUDIT 104.22.193.37 login.ok {"actor":"tedja"}
+[2026-10-20 09:03:34] AUDIT 104.22.193.37 logout {"actor":"tedja"}
+[2026-10-20 09:03:49] AUDIT 104.22.193.37 login.ok {"actor":"admin"}
+[2026-10-20 15:51:31] AUDIT 172.71.124.236 login.gagal {"username":"admin","actor":"-"}
+[2026-10-20 15:51:43] AUDIT 172.71.124.236 login.ok {"actor":"admin"}
+[2026-10-20 15:52:54] AUDIT 172.69.9.56 user.tambah {"username":"iotomagz","role":"admin","actor":"admin"}
+[2026-10-20 15:53:06] AUDIT 172.69.9.56 user.hapus {"target":"iotomagz","actor":"admin"}
+[2026-10-20 15:53:36] AUDIT 172.69.9.56 user.tambah {"username":"timsosmed","role":"admin","actor":"admin"}
+[2026-10-20 18:00:09] AUDIT 172.68.242.112 login.ok {"actor":"timsosmed"}

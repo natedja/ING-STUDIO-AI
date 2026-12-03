@@ -1,0 +1,9 @@
+{
+  "_catatan": "X (Twitter) API v2. Yang dipakai server: client_id & client_secret (OAuth 2.0, X Developer Portal → app → Keys and tokens). redirect_uri opsional (bawaan: base_url + /api/oauth.php; harus persis sama dengan Callback URI di portal). api_key/api_secret/bearer_token belum dipakai.",
+  "api_key": "",
+  "api_secret": "",
+  "bearer_token": "",
+  "client_id": "",
+  "client_secret": "",
+  "redirect_uri": ""
+}

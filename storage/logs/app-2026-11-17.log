@@ -1,0 +1,11 @@
+[2026-11-17 00:03:50] ERROR 172.68.164.60 Exception tak tertangani: PDOException: SQLSTATE[HY000] [2002] Connection refused {"at":"Database.php:16"}
+[2026-11-17 00:05:51] ERROR 172.68.164.60 Exception tak tertangani: PDOException: SQLSTATE[HY000] [2002] Connection refused {"at":"Database.php:16"}
+[2026-11-17 00:06:50] ERROR 172.68.164.60 Exception tak tertangani: PDOException: SQLSTATE[HY000] [2002] Connection refused {"at":"Database.php:16"}
+[2026-11-17 00:07:50] ERROR 172.68.164.60 Exception tak tertangani: PDOException: SQLSTATE[HY000] [2002] Connection refused {"at":"Database.php:16"}
+[2026-11-17 00:08:51] ERROR 172.68.164.60 Exception tak tertangani: PDOException: SQLSTATE[HY000] [2002] Connection refused {"at":"Database.php:16"}
+[2026-11-17 00:21:52] ERROR 172.68.164.60 Exception tak tertangani: PDOException: SQLSTATE[HY000] [2002] Connection refused {"at":"Database.php:16"}
+[2026-11-17 02:50:51] ERROR 172.68.82.146 Exception tak tertangani: PDOException: SQLSTATE[HY000] [2002] Connection refused {"at":"Database.php:16"}
+[2026-11-17 04:22:52] ERROR 172.68.82.146 Exception tak tertangani: PDOException: SQLSTATE[HY000] [2002] Connection refused {"at":"Database.php:16"}
+[2026-11-17 04:27:52] ERROR 172.68.82.146 Exception tak tertangani: PDOException: SQLSTATE[HY000] [2002] Connection refused {"at":"Database.php:16"}
+[2026-11-17 06:41:01] AUDIT 172.71.124.87 login.ok {"actor":"admin"}
+[2026-11-17 06:56:52] AUDIT 172.71.124.87 recreate.fetch {"id":"src_a2469233897a730ab3b8","url":"https:\/\/www.instagram.com\/reel\/DUhxlcejyxC\/?utm_source=ig_web_copy_link&exln=MzRlODBiNWFlZA%3D%3D&srtk=MzRlODBiNWFlZA%3D%3D","actor":"admin"}

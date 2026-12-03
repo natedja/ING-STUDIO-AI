@@ -1,0 +1,28 @@
+[2026-10-27 05:55:04] AUDIT 172.71.210.111 login.ok {"actor":"admin"}
+[2026-10-27 06:42:28] AUDIT 172.71.134.191 login.ok {"actor":"timsosmed"}
+[2026-10-27 06:47:42] AUDIT 104.23.175.52 login.ok {"actor":"admin"}
+[2026-10-27 06:49:11] ERROR 104.23.175.53 oauth instagram-login: [langkah 2: baca profil] Instagram menolak membaca akun ini walau login & izin berhasil. Biasanya karena akunnya belum Professional (Business/Creator), atau belum jadi Instagram Tester di app (mode Development) / undangan tester belum diterima. Detail: HTTP 400: Unsupported request - method type: get (×9) (user_id=28757952037230493, izin=["instagram_business_basic","instagram_business_content_publish"])
+[2026-10-27 07:13:53] ERROR 104.23.223.165 oauth instagram-login: [langkah 2: baca profil] Instagram menolak membaca akun ini walau login & izin berhasil. Biasanya karena akunnya belum Professional (Business/Creator), atau belum jadi Instagram Tester di app (mode Development) / undangan tester belum diterima. Detail: HTTP 400: Unsupported request - method type: get (×9) (user_id=28196134943397549, izin=["instagram_business_basic","instagram_business_content_publish"])
+[2026-10-27 07:30:53] ERROR 172.71.148.45 oauth instagram-login: [langkah 2: baca profil] Instagram menolak membaca akun ini walau login & izin berhasil. Biasanya karena akunnya belum Professional (Business/Creator), atau belum jadi Instagram Tester di app (mode Development) / undangan tester belum diterima. Detail: HTTP 400: Unsupported request - method type: get (×9) (user_id=26757570553940255, izin=["instagram_business_basic","instagram_business_content_publish"])
+[2026-10-27 07:48:00] AUDIT 172.68.234.57 login.ok {"actor":"timsosmed"}
+[2026-10-27 07:55:40] ERROR 172.71.124.237 oauth instagram-login: [langkah 2: baca profil] Instagram menolak membaca akun ini walau login & izin berhasil. Biasanya karena akunnya belum Professional (Business/Creator), atau belum jadi Instagram Tester di app (mode Development) / undangan tester belum diterima. Detail: HTTP 400: Unsupported request - method type: get (×9) (user_id=29599653789618481, izin=["instagram_business_basic","instagram_business_content_publish"])
+[2026-10-27 07:58:18] ERROR 162.158.163.87 oauth instagram-login: [langkah 2: baca profil] Instagram menolak membaca akun ini walau login & izin berhasil. Biasanya karena akunnya belum Professional (Business/Creator), atau belum jadi Instagram Tester di app (mode Development) / undangan tester belum diterima. Detail: HTTP 400: Unsupported request - method type: get (×9) (user_id=29800175436251723, izin=["instagram_business_basic","instagram_business_content_publish"])
+[2026-10-27 08:11:06] AUDIT 172.70.208.32 social.share {"account_id":35,"account":"@balikpapan.woow","mode":"add","shared_with":["homeleswow"],"cancelled_pending":0,"actor":"admin"}
+[2026-10-27 08:11:06] AUDIT 172.70.208.32 social.share {"account_id":41,"account":"@bandungwow","mode":"add","shared_with":["homeleswow"],"cancelled_pending":0,"actor":"admin"}
+[2026-10-27 08:11:06] AUDIT 172.70.208.32 social.share {"account_id":38,"account":"@denpasarwow","mode":"add","shared_with":["homeleswow"],"cancelled_pending":0,"actor":"admin"}
+[2026-10-27 08:11:06] AUDIT 172.70.208.32 social.share {"account_id":36,"account":"@jabodetabekwow","mode":"add","shared_with":["homeleswow"],"cancelled_pending":0,"actor":"admin"}
+[2026-10-27 08:11:06] AUDIT 172.70.208.32 social.share {"account_id":33,"account":"@jayapura.wow","mode":"add","shared_with":["homeleswow"],"cancelled_pending":0,"actor":"admin"}
+[2026-10-27 08:11:06] AUDIT 172.70.208.32 social.share {"account_id":34,"account":"@makassar.wow","mode":"add","shared_with":["homeleswow"],"cancelled_pending":0,"actor":"admin"}
+[2026-10-27 08:11:06] AUDIT 172.70.208.32 social.share {"account_id":39,"account":"@manadowow","mode":"add","shared_with":["homeleswow"],"cancelled_pending":0,"actor":"admin"}
+[2026-10-27 08:11:06] AUDIT 172.70.208.32 social.share {"account_id":37,"account":"@palembangwoow","mode":"add","shared_with":["homeleswow"],"cancelled_pending":0,"actor":"admin"}
+[2026-10-27 08:11:06] AUDIT 172.70.208.32 social.share {"account_id":31,"account":"@semarang.wow","mode":"add","shared_with":["homeleswow"],"cancelled_pending":0,"actor":"admin"}
+[2026-10-27 08:11:06] AUDIT 172.70.208.32 social.share {"account_id":42,"account":"@sumutwoww","mode":"add","shared_with":["homeleswow"],"cancelled_pending":0,"actor":"admin"}
+[2026-10-27 08:11:06] AUDIT 172.70.208.32 social.share {"account_id":40,"account":"@surabaya_wow","mode":"add","shared_with":["homeleswow"],"cancelled_pending":0,"actor":"admin"}
+[2026-10-27 08:11:06] AUDIT 172.70.208.32 social.share {"account_id":32,"account":"@yogyakartawow","mode":"add","shared_with":["homeleswow"],"cancelled_pending":0,"actor":"admin"}
+[2026-10-27 08:12:10] AUDIT 172.69.169.174 login.gagal {"username":"homeles","actor":"-"}
+[2026-10-27 08:12:29] AUDIT 172.69.169.174 login.ok {"actor":"homeleswow"}
+[2026-10-27 14:37:59] AUDIT 172.71.126.196 login.ok {"actor":"timsosmed"}
+[2026-10-27 15:14:51] AUDIT 172.64.200.97 login.ok {"actor":"admin"}
+[2026-10-27 15:14:57] AUDIT 172.64.200.97 login.ok {"actor":"admin"}
+[2026-10-27 15:23:25] AUDIT 172.70.142.86 login.ok {"actor":"admin"}
+[2026-10-27 16:49:32] AUDIT 172.70.142.87 login.ok {"actor":"admin"}

@@ -1,0 +1,10 @@
+{
+  "_catatan": "Threads API. app_id/app_secret = 'Threads app ID/secret' dari Use case Threads API (BERBEDA dari App ID Meta & Instagram). Token akun disimpan terenkripsi di database.",
+  "app_id": "",
+  "app_secret": "",
+  "redirect_uri": "",
+  "graph_base": "https://graph.threads.net/v1.0",
+  "dialog": "https://threads.net/oauth/authorize",
+  "token_url": "https://graph.threads.net/oauth/access_token",
+  "webhook_verify_token": ""
+}

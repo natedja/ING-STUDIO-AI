@@ -1,0 +1,30 @@
+[2026-10-26 04:33:39] AUDIT 162.158.88.106 login.ok {"actor":"admin"}
+[2026-10-26 04:42:40] AUDIT 172.68.225.145 login.ok {"actor":"homeless"}
+[2026-10-26 05:14:43] AUDIT 172.70.108.32 styles.set {"target":"timsosmed","styles":["frame","hm"],"actor":"admin"}
+[2026-10-26 05:14:49] AUDIT 172.70.108.32 user.hapus {"target":"testuser","actor":"admin"}
+[2026-10-26 05:28:33] AUDIT 172.70.142.87 logout {"actor":"admin"}
+[2026-10-26 05:28:45] AUDIT 172.70.142.87 login.ok {"actor":"admin"}
+[2026-10-26 05:33:18] ERROR 172.70.142.87 Exception tak tertangani: Error: Call to undefined function styles_allowed_for() {"at":"index.php:11"}
+[2026-10-26 05:33:23] ERROR 172.70.142.87 Exception tak tertangani: Error: Call to undefined function styles_allowed_for() {"at":"index.php:11"}
+[2026-10-26 05:33:23] ERROR 172.70.142.87 Exception tak tertangani: Error: Call to undefined function styles_allowed_for() {"at":"index.php:11"}
+[2026-10-26 05:33:24] ERROR 172.70.142.87 Exception tak tertangani: Error: Call to undefined function styles_allowed_for() {"at":"index.php:11"}
+[2026-10-26 05:33:25] ERROR 172.70.142.87 Exception tak tertangani: Error: Call to undefined function styles_allowed_for() {"at":"index.php:11"}
+[2026-10-26 05:33:45] ERROR 172.70.142.87 Exception tak tertangani: Error: Call to undefined function styles_allowed_for() {"at":"index.php:11"}
+[2026-10-26 05:33:45] ERROR 172.70.142.87 Exception tak tertangani: Error: Call to undefined function styles_allowed_for() {"at":"index.php:11"}
+[2026-10-26 05:33:45] ERROR 172.70.142.87 Exception tak tertangani: Error: Call to undefined function styles_allowed_for() {"at":"index.php:11"}
+[2026-10-26 05:33:46] ERROR 172.70.142.87 Exception tak tertangani: Error: Call to undefined function styles_allowed_for() {"at":"index.php:11"}
+[2026-10-26 05:34:25] ERROR 172.70.142.87 Exception tak tertangani: Error: Call to undefined function styles_allowed_for() {"at":"index.php:11"}
+[2026-10-26 05:34:25] ERROR 172.70.142.87 Exception tak tertangani: Error: Call to undefined function styles_allowed_for() {"at":"index.php:11"}
+[2026-10-26 05:34:26] ERROR 172.70.142.87 Exception tak tertangani: Error: Call to undefined function styles_allowed_for() {"at":"index.php:11"}
+[2026-10-26 05:34:26] ERROR 172.70.142.87 Exception tak tertangani: Error: Call to undefined function styles_allowed_for() {"at":"index.php:11"}
+[2026-10-26 05:34:26] ERROR 172.70.142.87 Exception tak tertangani: Error: Call to undefined function styles_allowed_for() {"at":"index.php:11"}
+[2026-10-26 05:35:48] AUDIT 162.158.108.129 styles.set {"target":"homeless","styles":["card","neon","news","outline","sticker"],"actor":"admin"}
+[2026-10-26 05:35:58] AUDIT 162.158.108.129 social.share {"account_id":21,"account":"Humas Media","mode":"replace","shared_with":["tedja"],"cancelled_pending":0,"actor":"admin"}
+[2026-10-26 05:36:02] AUDIT 162.158.108.129 social.share {"account_id":21,"account":"Humas Media","mode":"replace","shared_with":[],"cancelled_pending":0,"actor":"admin"}
+[2026-10-26 05:48:51] AUDIT 104.23.175.53 login.ok {"actor":"timsosmed"}
+[2026-10-26 06:02:39] AUDIT 162.158.108.129 user.hapus {"target":"tedja","actor":"admin"}
+[2026-10-26 06:04:18] AUDIT 162.158.108.129 user.tambah {"username":"homeleswow","role":"admin","actor":"admin"}
+[2026-10-26 06:04:22] AUDIT 162.158.108.129 user.hapus {"target":"homeless","actor":"admin"}
+[2026-10-26 06:04:34] AUDIT 172.68.234.56 styles.set {"target":"homeleswow","styles":["card","neon","news","outline","sticker","glass","kota"],"actor":"admin"}
+[2026-10-26 06:05:44] AUDIT 162.159.122.9 login.ok {"actor":"homeleswow"}
+[2026-10-26 13:06:55] AUDIT 104.23.251.44 login.ok {"actor":"timsosmed"}

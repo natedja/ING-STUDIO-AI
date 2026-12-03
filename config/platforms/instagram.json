@@ -1,0 +1,10 @@
+{
+  "_catatan": "Login Instagram (tanpa Facebook Page). app_id/app_secret = 'Instagram app ID/secret' (BERBEDA dari App ID Meta). Token akun disimpan terenkripsi di database. Kosongkan app_id & app_secret untuk memakai jalur lama lewat Facebook Page.",
+  "app_id": "1637352181203043",
+  "app_secret": "65ef2e4c70cbecbac743f834b7f0d5a8",
+  "redirect_uri": "",
+  "graph_base": "https://graph.instagram.com/v23.0",
+  "dialog": "https://www.instagram.com/oauth/authorize",
+  "token_url": "https://api.instagram.com/oauth/access_token",
+  "webhook_verify_token": ""
+}

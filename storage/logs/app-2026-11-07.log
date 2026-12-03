@@ -1,0 +1,11 @@
+[2026-11-07 04:02:44] AUDIT 172.69.166.106 login.ok {"actor":"admin"}
+[2026-11-07 08:13:06] AUDIT 172.69.166.106 login.ok {"actor":"timsosmed"}
+[2026-11-07 08:25:34] AUDIT 104.22.224.49 login.ok {"actor":"iqbal"}
+[2026-11-07 10:30:11] AUDIT 172.69.166.106 login.ok {"actor":"admin"}
+[2026-11-07 13:00:35] AUDIT 104.23.175.52 login.ok {"actor":"timsosmed"}
+[2026-11-07 14:40:47] AUDIT 104.23.175.52 social.hapus_histori {"id":321,"actor":"timsosmed"}
+[2026-11-07 14:40:51] AUDIT 104.23.175.52 social.hapus_histori {"id":320,"actor":"timsosmed"}
+[2026-11-07 14:40:55] AUDIT 104.23.175.52 social.hapus_histori {"id":316,"actor":"timsosmed"}
+[2026-11-07 14:40:57] AUDIT 104.23.175.52 social.hapus_histori {"id":317,"actor":"timsosmed"}
+[2026-11-07 14:41:00] AUDIT 104.23.175.52 social.hapus_histori {"id":318,"actor":"timsosmed"}
+[2026-11-07 14:41:02] AUDIT 104.23.175.52 social.hapus_histori {"id":319,"actor":"timsosmed"}

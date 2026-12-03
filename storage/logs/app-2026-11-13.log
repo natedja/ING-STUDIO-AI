@@ -1,0 +1,12 @@
+[2026-11-13 04:34:41] AUDIT 104.23.175.52 login.ok {"actor":"admin"}
+[2026-11-13 06:08:16] AUDIT 104.22.222.55 login.ok {"actor":"timsosmed"}
+[2026-11-13 06:29:44] AUDIT 162.158.162.3 login.ok {"actor":"iqbal"}
+[2026-11-13 07:04:15] AUDIT 162.158.88.125 social.hapus_histori {"id":404,"actor":"admin"}
+[2026-11-13 09:30:49] AUDIT 172.69.89.138 inbox.terima {"id":"ced94f63","issue":5435,"judul":"Peringatan Hari Pahlawan","actor":"analisaas"}
+[2026-11-13 09:31:06] AUDIT 104.23.175.52 login.ok {"actor":"admin"}
+[2026-11-13 09:37:16] AUDIT 172.70.142.34 login.ok {"actor":"admin"}
+[2026-11-13 09:45:22] AUDIT 172.70.142.35 recreate.fetch {"id":"src_d6a41238c9e529b07f4b","url":"https:\/\/www.instagram.com\/reel\/DUhxlcejyxC\/?utm_source=ig_web_copy_link&exln=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA==","actor":"admin"}
+[2026-11-13 09:46:15] AUDIT 172.70.142.35 recreate.fetch {"id":"src_a4e714922e02d6dce7e5","url":"https:\/\/www.instagram.com\/reel\/DUhxlcejyxC\/?utm_source=ig_web_copy_link&exln=MzRlODBiNWFlZA==&srtk=MzRlODBiNWFlZA==","actor":"admin"}
+[2026-11-13 09:59:02] AUDIT 104.22.222.55 login.ok {"actor":"admin"}
+[2026-11-13 10:00:14] AUDIT 172.70.142.35 user.tambah {"username":"testestestes","role":"user","actor":"admin"}
+[2026-11-13 10:00:29] AUDIT 172.68.164.61 login.ok {"actor":"testestestes"}

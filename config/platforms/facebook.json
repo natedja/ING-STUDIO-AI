@@ -1,0 +1,9 @@
+{
+  "_catatan": "Facebook Page lewat Login Facebook (Meta). Token Page disimpan terenkripsi di database, bukan di berkas ini. Isi \"extra_scopes\" dengan business_management kalau Page dikelola lewat Business Portfolio.",
+  "app_id": "2573595066493329",
+  "app_secret": "7218a2b200b0d1888dd976973b747ea6",
+  "extra_scopes": "",
+  "graph_base": "https://graph.facebook.com/v23.0",
+  "dialog": "https://www.facebook.com/v23.0/dialog/oauth",
+  "webhook_verify_token": ""
+}

@@ -1,0 +1,15 @@
+[2026-10-24 07:35:25] AUDIT 162.158.163.87 login.ok {"actor":"timsosmed"}
+[2026-10-24 07:51:29] AUDIT 162.158.193.134 login.ok {"actor":"timsosmed"}
+[2026-10-24 11:39:39] AUDIT 162.159.98.252 login.ok {"actor":"timsosmed"}
+[2026-10-24 17:31:40] AUDIT 162.158.190.45 login.ok {"actor":"admin"}
+[2026-10-24 18:13:56] AUDIT 162.158.108.129 login.ok {"actor":"admin"}
+[2026-10-24 18:15:45] AUDIT 172.71.124.237 login.ok {"actor":"tedja"}
+[2026-10-24 18:25:50] AUDIT 172.70.142.87 social.share {"account_id":20,"account":"iotomagzcom","shared_with":["timsosmed"],"cancelled_pending":0,"actor":"admin"}
+[2026-10-24 18:26:05] AUDIT 172.70.142.87 social.share {"account_id":23,"account":"@iotomagz","shared_with":["timsosmed"],"cancelled_pending":0,"actor":"admin"}
+[2026-10-24 18:26:15] AUDIT 172.70.142.87 social.share {"account_id":25,"account":"@iotomagz","shared_with":["timsosmed"],"cancelled_pending":0,"actor":"admin"}
+[2026-10-24 18:26:34] AUDIT 172.70.142.87 social.share {"account_id":27,"account":"@iotomagz","shared_with":["timsosmed"],"cancelled_pending":0,"actor":"admin"}
+[2026-10-24 18:26:38] AUDIT 172.70.142.87 social.share {"account_id":29,"account":"@iotomagz","shared_with":["timsosmed"],"cancelled_pending":0,"actor":"admin"}
+[2026-10-24 18:27:02] AUDIT 162.158.88.90 logout {"actor":"tedja"}
+[2026-10-24 18:27:22] AUDIT 162.158.88.90 login.ok {"actor":"timsosmed"}
+[2026-10-24 18:36:48] AUDIT 172.70.143.174 social.share {"account_id":20,"account":"iotomagzcom","shared_with":["tedja","timsosmed"],"cancelled_pending":0,"actor":"admin"}
+[2026-10-24 18:36:52] AUDIT 172.70.143.174 social.share {"account_id":20,"account":"iotomagzcom","shared_with":["timsosmed"],"cancelled_pending":0,"actor":"admin"}

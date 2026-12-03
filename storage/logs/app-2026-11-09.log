@@ -1,0 +1,9 @@
+[2026-11-09 06:26:52] AUDIT 172.69.166.106 login.ok {"actor":"admin"}
+[2026-11-09 06:59:39] AUDIT 162.158.108.129 login.gagal {"username":"admin","actor":"-"}
+[2026-11-09 07:00:35] AUDIT 162.158.108.129 login.ok {"actor":"admin"}
+[2026-11-09 07:08:28] AUDIT 104.23.175.52 login.ok {"actor":"timsosmed"}
+[2026-11-09 08:10:34] AUDIT 162.158.162.3 login.ok {"actor":"homeleswow"}
+[2026-11-09 08:12:22] AUDIT 172.70.188.58 login.ok {"actor":"homeleswow"}
+[2026-11-09 09:39:37] AUDIT 172.69.89.138 inbox.terima {"id":"25899215","issue":5279,"judul":"Festival musik dan pariwisata daerah","actor":"analisaas"}
+[2026-11-09 13:03:09] AUDIT 172.71.124.236 login.ok {"actor":"timsosmed"}
+[2026-11-09 13:03:09] AUDIT 172.71.124.236 login.ok {"actor":"timsosmed"}

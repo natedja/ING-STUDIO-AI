@@ -1,0 +1,6 @@
+[2026-11-23 08:37:56] AUDIT 104.22.222.10 login.ok {"actor":"timsosmed"}
+[2026-11-23 08:56:24] AUDIT 172.70.142.35 login.ok {"actor":"timsosmed"}
+[2026-11-23 09:24:53] AUDIT 104.22.222.10 login.ok {"actor":"timsosmed"}
+[2026-11-23 10:07:34] AUDIT 104.22.224.19 login.ok {"actor":"timsosmed"}
+[2026-11-23 10:25:36] AUDIT 172.71.124.86 logout {"actor":"timsosmed"}
+[2026-11-23 10:25:40] AUDIT 172.71.124.86 login.ok {"actor":"timsosmed"}

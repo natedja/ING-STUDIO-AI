@@ -1,0 +1,9 @@
+[2026-11-20 08:16:02] AUDIT 104.22.224.19 login.ok {"actor":"timsosmed"}
+[2026-11-20 08:16:06] AUDIT 104.22.224.19 login.ok {"actor":"timsosmed"}
+[2026-11-20 08:26:47] AUDIT 104.22.222.10 login.ok {"actor":"admin"}
+[2026-11-20 11:21:01] AUDIT 104.22.224.19 login.ok {"actor":"timsosmed"}
+[2026-11-20 13:30:12] AUDIT 162.158.88.125 login.ok {"actor":"timsosmed"}
+[2026-11-20 13:49:53] AUDIT 162.158.88.124 login.ok {"actor":"timsosmed"}
+[2026-11-20 15:27:51] AUDIT 172.68.242.113 login.ok {"actor":"admin"}
+[2026-11-20 15:56:57] AUDIT 162.158.108.32 user.tambah {"username":"munir","role":"user","actor":"admin"}
+[2026-11-20 16:40:45] AUDIT 172.70.93.24 login.ok {"actor":"admin"}

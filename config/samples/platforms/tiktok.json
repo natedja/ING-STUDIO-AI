@@ -1,0 +1,6 @@
+{
+  "_catatan": "TikTok Content Posting API (Direct Post). client_key & client_secret dari TikTok Developer Portal → Manage apps → app kamu. redirect_uri opsional (bawaan: base_url + /api/oauth.php; harus persis sama dengan Redirect URI di produk Login Kit).",
+  "client_key": "",
+  "client_secret": "",
+  "redirect_uri": ""
+}

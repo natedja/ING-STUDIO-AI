@@ -1,0 +1,6 @@
+[2026-10-30 04:47:24] AUDIT 172.70.147.196 login.ok {"actor":"timsosmed"}
+[2026-10-30 07:01:41] AUDIT 162.158.88.124 login.ok {"actor":"timsosmed"}
+[2026-10-30 08:18:00] AUDIT 172.68.164.61 login.ok {"actor":"homeleswow"}
+[2026-10-30 08:30:45] AUDIT 172.70.108.33 login.ok {"actor":"admin"}
+[2026-10-30 09:00:58] AUDIT 162.158.88.124 login.gagal {"username":"admin","actor":"-"}
+[2026-10-30 09:01:11] AUDIT 162.158.88.124 login.ok {"actor":"admin"}

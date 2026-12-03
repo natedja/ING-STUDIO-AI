@@ -1,0 +1,35 @@
+[2026-11-06 07:31:49] AUDIT 172.71.8.134 login.ok {"actor":"admin"}
+[2026-11-06 08:22:05] AUDIT 172.71.123.65 logout {"actor":"admin"}
+[2026-11-06 09:10:30] AUDIT 104.23.175.53 login.ok {"actor":"timsosmed"}
+[2026-11-06 09:23:01] AUDIT 162.158.162.2 login.ok {"actor":"admin"}
+[2026-11-06 09:24:36] AUDIT 172.71.124.237 user.tambah {"username":"iqbal","role":"admin","actor":"admin"}
+[2026-11-06 09:25:01] AUDIT 172.71.124.237 styles.set {"target":"iqbal","styles":["card","neon","news","outline","sticker","glass"],"actor":"admin"}
+[2026-11-06 09:26:36] AUDIT 172.70.208.33 login.ok {"actor":"iqbal"}
+[2026-11-06 09:29:28] AUDIT 172.70.208.33 logout {"actor":"iqbal"}
+[2026-11-06 09:29:28] AUDIT 172.70.208.33 logout {"actor":"iqbal"}
+[2026-11-06 09:29:28] AUDIT 172.70.208.33 logout {"actor":"iqbal"}
+[2026-11-06 09:29:28] AUDIT 172.70.208.33 logout {"actor":"iqbal"}
+[2026-11-06 09:29:28] AUDIT 172.70.208.33 logout {"actor":"iqbal"}
+[2026-11-06 09:29:28] AUDIT 172.70.208.33 logout {"actor":"iqbal"}
+[2026-11-06 09:29:28] AUDIT 172.70.208.33 logout {"actor":"iqbal"}
+[2026-11-06 09:29:28] AUDIT 172.70.208.33 logout {"actor":"iqbal"}
+[2026-11-06 09:29:28] AUDIT 172.70.208.33 logout {"actor":"iqbal"}
+[2026-11-06 09:29:45] AUDIT 172.70.208.33 login.ok {"actor":"admin"}
+[2026-11-06 09:31:52] AUDIT 172.68.119.96 login.gagal {"username":"https:\/\/www.kgalleryhotel.com\/ar","actor":"-"}
+[2026-11-06 09:32:02] AUDIT 172.68.119.96 login.ok {"actor":"homeleswow"}
+[2026-11-06 09:34:22] ERROR 172.70.208.33 oauth instagram-login: [langkah 2: baca profil] Instagram menolak membaca akun ini walau login & izin berhasil. Biasanya karena akunnya belum Professional (Business/Creator), atau belum jadi Instagram Tester di app (mode Development) / undangan tester belum diterima. Detail: HTTP 400: Unsupported request - method type: get (×9) (user_id=29610209638668165, izin=["instagram_business_basic","instagram_business_content_publish"])
+[2026-11-06 09:35:01] ERROR 172.68.242.112 oauth instagram-login: [langkah 2: baca profil] Instagram menolak membaca akun ini walau login & izin berhasil. Biasanya karena akunnya belum Professional (Business/Creator), atau belum jadi Instagram Tester di app (mode Development) / undangan tester belum diterima. Detail: HTTP 400: Unsupported request - method type: get (×9) (user_id=29610209638668165, izin=["instagram_business_basic","instagram_business_content_publish"])
+[2026-11-06 09:35:25] ERROR 172.68.242.112 oauth instagram-login: [langkah 2: baca profil] Instagram menolak membaca akun ini walau login & izin berhasil. Biasanya karena akunnya belum Professional (Business/Creator), atau belum jadi Instagram Tester di app (mode Development) / undangan tester belum diterima. Detail: HTTP 400: Unsupported request - method type: get (×9) (user_id=29610209638668165, izin=["instagram_business_basic","instagram_business_content_publish"])
+[2026-11-06 09:35:42] ERROR 172.68.242.112 oauth threads: [langkah 2: token panjang] HTTP 400: This action requires the threads_basic permission. You must submit for app review, or your user must be in the list of Threads testers.
+[2026-11-06 09:37:17] ERROR 172.70.208.32 oauth threads: [langkah 2: token panjang] HTTP 400: This action requires the threads_basic permission. You must submit for app review, or your user must be in the list of Threads testers.
+[2026-11-06 09:37:25] AUDIT 172.70.208.32 logout {"actor":"admin"}
+[2026-11-06 09:40:22] AUDIT 172.70.208.32 login.ok {"actor":"iqbal"}
+[2026-11-06 09:43:19] AUDIT 172.69.176.121 login.ok {"actor":"admin"}
+[2026-11-06 09:45:12] AUDIT 172.69.176.121 social.share {"account_id":48,"account":"Inversi Media","mode":"add","shared_with":["iqbal"],"cancelled_pending":0,"actor":"admin"}
+[2026-11-06 09:45:12] AUDIT 172.69.176.121 social.share {"account_id":46,"account":"@inversimedia","mode":"add","shared_with":[],"cancelled_pending":0,"actor":"admin"}
+[2026-11-06 09:45:12] AUDIT 172.69.176.121 social.share {"account_id":47,"account":"@inversimedia","mode":"add","shared_with":[],"cancelled_pending":0,"actor":"admin"}
+[2026-11-06 10:34:15] AUDIT 172.71.210.167 styles.set {"target":"iqbal","styles":["neon","news","outline","sticker","glass","inversi","card"],"actor":"admin"}
+[2026-11-06 10:34:50] AUDIT 172.68.164.61 login.ok {"actor":"iqbal"}
+[2026-11-06 11:48:28] AUDIT 104.22.197.69 login.gagal {"username":"homeleswow","actor":"-"}
+[2026-11-06 11:49:07] AUDIT 104.23.175.52 login.ok {"actor":"homeleswow"}
+[2026-11-06 15:49:14] AUDIT 172.70.92.254 login.ok {"actor":"admin"}
