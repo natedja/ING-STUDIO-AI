@@ -1,0 +1,8 @@
+{
+  "_catatan": "YouTube Data API v3 (upload video). client_id & client_secret dari Google Cloud Console → APIs & Services → Credentials → OAuth client ID (Web application); aktifkan YouTube Data API v3 dan OAuth consent screen. Authorized redirect URI harus persis sama dengan redirect_uri (bawaan: base_url + /api/oauth.php). privacy: public | unlisted | private (bawaan public). shorts: isi \"0\" kalau tidak mau #Shorts otomatis di deskripsi. Selama app Google belum diverifikasi, YouTube mengunci video hasil upload API menjadi privat.",
+  "client_id": "",
+  "client_secret": "",
+  "redirect_uri": "",
+  "privacy": "public",
+  "shorts": "1"
+}

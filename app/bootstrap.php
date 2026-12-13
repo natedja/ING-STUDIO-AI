@@ -29,8 +29,10 @@ const PLATFORM_KEYMAP = [
     'threads'   => ['app_id' => 'threads_app_id', 'app_secret' => 'threads_app_secret', 'redirect_uri' => 'threads_redirect_uri',
                     'graph_base' => 'threads_graph_base', 'dialog' => 'threads_dialog', 'token_url' => 'threads_token_url', 'webhook_verify_token' => 'threads_webhook_token'],
     'twitter'   => ['api_key' => 'x_api_key', 'api_secret' => 'x_api_secret', 'bearer_token' => 'x_bearer_token',
-                    'client_id' => 'x_client_id', 'client_secret' => 'x_client_secret'],
-    'tiktok'    => ['client_key' => 'tiktok_client_key', 'client_secret' => 'tiktok_client_secret'],
+                    'client_id' => 'x_client_id', 'client_secret' => 'x_client_secret', 'redirect_uri' => 'x_redirect_uri'],
+    'tiktok'    => ['client_key' => 'tiktok_client_key', 'client_secret' => 'tiktok_client_secret', 'redirect_uri' => 'tiktok_redirect_uri'],
+    'youtube'   => ['client_id' => 'yt_client_id', 'client_secret' => 'yt_client_secret', 'redirect_uri' => 'yt_redirect_uri',
+                    'privacy' => 'yt_privacy', 'shorts' => 'yt_shorts'],
 ];
 
 /**

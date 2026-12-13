@@ -2,6 +2,45 @@
 
 Catatan perubahan per paket update. Yang terbaru di atas. Timpa file sesuai struktur folder; tidak ada perubahan database.
 
+## 2026-12-04 (1) — Platform YouTube kembali + video sumber Recreate dihapus setelah 6 jam
+
+**Perubahan**
+- **YouTube sebagai platform posting** (setara Instagram/TikTok/X): tombol Hubungkan di Akun Sosial, pilihan akun di penjadwalan Pool Media, antrean & kirim otomatis lewat cron, dan opsi YouTube di Generate Caption (baris pertama = judul).
+  - Login Google (OAuth 2.0, izin `youtube.upload` + `youtube.readonly`), satu akun = satu channel. Token diperpanjang otomatis.
+  - Upload video resumable per 8 MB (potongan gagal dilanjutkan dari posisi terakhir). Judul diambil dari baris pertama caption (tanpa hashtag, maks 100 karakter), deskripsi = seluruh caption + `#Shorts`.
+  - Hanya video: menjadwalkan foto/carousel ke YouTube ditolak dengan pesan jelas.
+  - Opsi di `config/platforms/youtube.json`: `privacy` (public/unlisted/private, bawaan public), `shorts` ("0" = tanpa #Shorts otomatis).
+- `public/api/oauth.php` kini juga memuat alur **X** dan **TikTok** (fungsinya sudah ada di library, tetapi berkas oauth.php versi folder ini belum memanggilnya). Tambah `&uri=1` untuk melihat redirect_uri persis yang dikirim (`?p=youtube&uri=1`, dst).
+- `redirect_uri` opsional di `twitter.json` dan `tiktok.json` sekarang benar-benar terbaca (sebelumnya tidak dipetakan di `bootstrap.php`).
+- **Video sumber hasil unduh link (Recreate Video)** disimpan sementara hanya **6 jam** (sebelumnya 30 jam), lalu dihapus otomatis. Pembersihan dijalankan cron tiap **10 menit** (sebelumnya tiap jam) dan saat daftar dibuka. Hasil render tetap 3 hari.
+
+**Yang perlu kamu lakukan sekali**
+1. Google Cloud Console → buat project → aktifkan **YouTube Data API v3** → OAuth consent screen → Credentials → OAuth client ID (Web application).
+2. Authorized redirect URI: `https://DOMAIN/api/oauth.php` (cek persisnya di `/api/oauth.php?p=youtube&uri=1`).
+3. Isi `client_id` dan `client_secret` di `config/platforms/youtube.json`, lalu buka Akun Sosial → YouTube → + Hubungkan.
+4. Cron harus jalan tiap menit (`cron/run_schedule.php`) agar pembersihan 6 jam dan jadwal berjalan tepat.
+- Catatan Google: selama app belum diverifikasi, YouTube mengunci video hasil upload API menjadi **privat**, dan kuota bawaan 10.000 unit/hari (± 6 upload/hari).
+
+**File berubah**
+- `app/libraries/recreate_lib.php`
+- `app/libraries/social/queue.php`
+- `app/libraries/social/endpoint.php`
+- `app/libraries/social/core.php`
+- `app/social_lib.php`
+- `app/bootstrap.php`
+- `app/studio.html`
+- `public/api/oauth.php`
+- `public/api/social.php`
+- `cron/run_schedule.php`
+- `dokumentasi_readme_ing_studio_ai.md`
+- `LOG_UPDATE.md`
+
+**File baru**
+- `app/libraries/social/youtube.php`
+- `public/api/social/youtube.php`
+- `config/platforms/youtube.json` (kosong, isi kredensial)
+- `config/samples/platforms/youtube.json`
+
 ## 2026-12-03 (1) — Hasil Recreate Video tidak lagi melebihi batas upload Pool Media
 
 **Perubahan**

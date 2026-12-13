@@ -162,7 +162,7 @@ function social_set_shares(int $accountId, array $usernames, string $by): void {
 function social_upsert_account(string $platform, string $extId, string $name, string $token, string $by, string $api = 'fb', ?int $exp = null): void {
     $db = db();
     $cols = social_ensure_cols();
-    if (in_array($api, ['igl', 'thr', 'x', 'tt'], true) && !$cols) throw new RuntimeException('kolom api/token_exp belum ada di tabel social_accounts — jalankan database/social.sql (bagian ALTER)');
+    if (in_array($api, ['igl', 'thr', 'x', 'tt', 'yt'], true) && !$cols) throw new RuntimeException('kolom api/token_exp belum ada di tabel social_accounts — jalankan database/social.sql (bagian ALTER)');
     $st = $db->prepare('SELECT id, connected_by FROM social_accounts WHERE platform=? AND external_id=?');
     $st->execute([$platform, $extId]);
     $row = $st->fetch(PDO::FETCH_ASSOC);

@@ -339,6 +339,15 @@ Token akses TikTok berlaku sekitar 24 jam; refresh token jauh lebih lama. Keduan
 
 **Musik otomatis (post foto/carousel).** Di form *Jadwalkan Postingan Baru*, begitu ada akun TikTok dicentang dan kontennya gambar/carousel, muncul centang **🎵 Tambahkan musik otomatis di TikTok**. Kalau dicentang, jadwal TikTok itu disimpan dengan `scheduled_posts.tt_music = 1` dan dikirim dengan `post_info.auto_add_music = true`. Lagunya dipilih TikTok (musik rekomendasi) — API tidak menyediakan pilihan lagu — dan bisa diganti pemilik akun di aplikasi TikTok. Tidak berlaku untuk video. Kolom `tt_music` dibuat otomatis (`social_ensure_post_cols()`); kalau user database tidak boleh `ALTER`, jalankan barisnya di `database/social.sql`. Pilihan centang terakhir diingat di browser (`ing_tt_music`). Instagram, Facebook, Threads, dan X tetap tanpa musik: API Instagram hanya menerima musik untuk Reels, bukan gambar/carousel.
 
+## YouTube (posting video)
+
+Login Google (OAuth 2.0), upload resumable lewat YouTube Data API v3. Kredensial di `config/platforms/youtube.json` (`client_id`, `client_secret`, opsional `redirect_uri`, `privacy`, `shorts`). Authorized redirect URI di Google Cloud Console harus persis sama dengan `base_url/api/oauth.php` (cek: `api/oauth.php?p=youtube&uri=1`). Token akses berlaku 1 jam, refresh token disimpan terenkripsi di `token_enc` (JSON) dan diperpanjang otomatis sebelum upload.
+
+- Hanya video; foto/carousel ditolak saat penjadwalan.
+- Judul = baris pertama caption tanpa hashtag (maks 100 karakter); deskripsi = caption lengkap + `#Shorts` (matikan dengan `"shorts": "0"`).
+- Privasi bawaan `public`. App Google yang belum diverifikasi: video hasil upload API dikunci privat oleh YouTube. Kuota bawaan 10.000 unit/hari, satu upload 1.600 unit.
+- Kode: `app/libraries/social/youtube.php`, endpoint `public/api/social/youtube.php`.
+
 ## Gaya bahasa caption (✍ Caption & Hashtag)
 
 Kartu Caption & Hashtag punya tiga kolom tambahan:
@@ -388,7 +397,7 @@ Kalau ada program yang belum terpasang, langkah 1 menampilkan peringatannya (`ap
 | `public/api/recreate.php` | Endpoint: `tools`, `fetch`, `upload`, `src`, `music_upload`, `music_link`, `music_delete`, `render`, `job`, `list`, `file`, `delete`. |
 | `app/studio.html` | Panel `#panel-r1..r3` dan blok JS `ING: RECREATE VIDEO` (objek `RC`). |
 
-**Masa simpan.** Video sumber (hasil unduh dari link / unggahan, beserta musiknya) di `storage/recreate/src/` dihapus otomatis setelah **30 jam** (`RC_TTL_SRC`); hasil render di `storage/recreate/out/` tetap **3 hari** (`RC_TTL`). Penghapusan dijalankan cron tiap jam dan setiap daftar hasil dibuka. Hasil render tidak bergantung pada sumbernya, jadi tetap bisa diunduh setelah sumbernya terhapus; untuk render ulang, proses lagi videonya di Langkah 1.
+**Masa simpan.** Video sumber (hasil unduh dari link / unggahan, beserta musiknya) di `storage/recreate/src/` dihapus otomatis setelah **6 jam** (`RC_TTL_SRC`); hasil render di `storage/recreate/out/` tetap **3 hari** (`RC_TTL`). Penghapusan dijalankan cron tiap 10 menit dan setiap daftar hasil dibuka. Hasil render tidak bergantung pada sumbernya, jadi tetap bisa diunduh setelah sumbernya terhapus; untuk render ulang, proses lagi videonya di Langkah 1.
 
 **Desain iotomagz = satu kesatuan.** Frame video, frame post, dan bumper out iotomagz hanya untuk akun yang diberi gaya desain iotomagz (kunci `frame`, tab 🎨 Gaya Desain). Untuk akun tanpa akses: `public/index.php` mengosongkan aset tertanamnya (`styles_strip_ioto_assets()` di `DesignStyles.php`), pilihan bumper tidak muncul, dan `api/recreate.php` menolak render dengan bumper (403).
 

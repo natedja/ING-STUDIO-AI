@@ -19,6 +19,8 @@ const SOCIAL_PLATFORMS = [
                     'ids' => ['x_api_key', 'x_client_id'], 'secrets' => [], 'verify' => ''],
     'tiktok'    => ['label' => 'TikTok',       'db' => 'tiktok',    'live' => true,
                     'ids' => ['tiktok_client_key'], 'secrets' => [], 'verify' => ''],
+    'youtube'   => ['label' => 'YouTube',      'db' => 'youtube',   'live' => true,
+                    'ids' => ['yt_client_id'], 'secrets' => [], 'verify' => ''],
 ];
 
 function social_platform_endpoint(string $key): never

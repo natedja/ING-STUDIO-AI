@@ -41,6 +41,7 @@ function social_schedule(array $poolIds, array $accountIds, int $start, int $int
                     if (($n = (int)preg_match_all('/#[\p{L}\p{N}_]+/u', $cap)) > SOCIAL_IG_TAGS) throw new InvalidArgumentException("item $pid punya $n hashtag; Instagram membatasi " . SOCIAL_IG_TAGS);
                 }
             }
+            if ($a['platform'] === 'youtube' && (string)$it['type'] !== 'video') throw new InvalidArgumentException("item $pid bukan video — YouTube hanya menerima video");
             $music = $wantMusic && $a['platform'] === 'tiktok' && (string)$it['type'] !== 'video';
             $rows[] = [(int)$pid, (int)$a['id'], $cap, $start + $i * $intervalMin * 60, $music ? 1 : 0];
         }
@@ -89,7 +90,7 @@ function social_publish_post(int $id, bool $onlyDue = false): array {
         return ['skipped' => true, 'id' => $id, 'reason' => 'statusnya "' . $p['status'] . '", bukan menunggu (mungkin sudah terkirim)'];
 
     try {
-        if (!in_array($p['platform'], ['facebook', 'instagram', 'threads', 'x', 'tiktok'], true))
+        if (!in_array($p['platform'], ['facebook', 'instagram', 'threads', 'x', 'tiktok', 'youtube'], true))
             throw new RuntimeException('pengiriman ke ' . $p['platform'] . ' belum didukung server');
         $tok = dec((string)$p['token_enc']);
         if ($tok === null) throw new RuntimeException('token tidak bisa didekripsi (app_key berubah? putuskan lalu hubungkan ulang akunnya)');
@@ -107,6 +108,8 @@ function social_publish_post(int $id, bool $onlyDue = false): array {
         }
         if ($p['platform'] === 'x') {
             $rid = x_publish(x_token_for((int)$p['account_id'], (string)$tok, (int)($p['token_exp'] ?? 0)), (string)$p['caption'], $p);
+        } elseif ($p['platform'] === 'youtube') {
+            $rid = yt_publish(yt_token_for((int)$p['account_id'], (string)$tok, (int)($p['token_exp'] ?? 0)), (string)$p['caption'], $p);
         } elseif ($p['platform'] === 'tiktok') {
             $rid = tiktok_publish(tiktok_token_for((int)$p['account_id'], (string)$tok, (int)($p['token_exp'] ?? 0)), (string)$p['caption'], $p);
         } elseif ($p['platform'] === 'threads') {

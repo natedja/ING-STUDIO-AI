@@ -1754,7 +1754,7 @@ button.sa-chip{cursor:pointer}button.sa-chip:hover{border-color:var(--accent)}
   <div class="card" id="cap-card">
     <div class="ct">✍ Caption &amp; Hashtag <span style="font-weight:400;color:var(--text3)">· menarik, mudah dipahami semua umur, ramah SEO</span></div>
     <div class="um-grid">
-      <div class="si"><div class="sl">Platform</div><select id="cap-platform" onchange="capPlatformChange()"><option value="instagram">Instagram</option><option value="tiktok">TikTok</option><option value="facebook">Facebook</option><option value="threads">Threads</option><option value="x">X (Twitter)</option></select></div>
+      <div class="si"><div class="sl">Platform</div><select id="cap-platform" onchange="capPlatformChange()"><option value="instagram">Instagram</option><option value="tiktok">TikTok</option><option value="youtube">YouTube</option><option value="facebook">Facebook</option><option value="threads">Threads</option><option value="x">X (Twitter)</option></select></div>
       <div class="si"><div class="sl">Panjang</div><select id="cap-len"><option value="short">Pendek</option><option value="medium" selected>Sedang</option><option value="long">Panjang</option></select></div>
       <div class="si" style="max-width:120px"><div class="sl">Jumlah hashtag</div><input type="number" id="cap-ht" min="1" max="15" value="5"></div>
     </div>
@@ -6164,6 +6164,7 @@ async function umDel(id, name){
 const CAP_RULES = {
   instagram:{max:2200, tags:[5,15], def:10, fmt:'Format Instagram: BARIS PERTAMA adalah hook maksimal 125 karakter yang memuat kata kunci utama (sisanya terpotong "selengkapnya"). Lalu 2-4 paragraf pendek atau poin berawalan "•". Akhiri dengan ajakan ringan (simpan/bagikan/komentar).'},
   tiktok:   {max:300,  tags:[3,6],  def:5,  fmt:'Format TikTok: 1-2 kalimat singkat (maks 150 karakter) yang memuat kata kunci utama dan memancing rasa ingin tahu. Abaikan target jumlah kata.'},
+  youtube:  {max:1000, tags:[3,5],  def:3,  fmt:'Format YouTube: BARIS PERTAMA adalah judul maksimal 70 karakter yang memuat kata kunci utama dan memancing klik (tanpa hashtag, tanpa tanda kutip). Lalu 1-2 paragraf deskripsi singkat dan ajakan subscribe/komentar.'},
   facebook: {max:1000, tags:[1,5],  def:3,  fmt:'Format Facebook: 2-3 paragraf pendek. Kalimat pembuka kuat memuat kata kunci utama, penutup mengajak berdiskusi di komentar.'},
   threads:  {max:500,  tags:[1,3],  def:2,  fmt:'Format Threads: 1-3 kalimat santai dan percakapan (maks 400 karakter) yang memuat kata kunci utama, ditutup pertanyaan atau ajakan berpendapat.'},
   x:        {max:280,  tags:[1,3],  def:2,  fmt:'Format X: caption maksimal 200 karakter (hashtag dihitung terpisah), padat dan jelas, memuat kata kunci utama. Abaikan target jumlah kata.'}
@@ -7223,7 +7224,7 @@ async function capScheduleNow(){
 
 const POOL = {items:[], filter:'all', sel:new Set(), order:'seq', ord:[], accounts:[], xText:{}};
 const POOL_FILTERS = [['all','Semua'],['image','Gambar'],['carousel','Carousel'],['video','Video']];
-const POOL_PLAT = {facebook:'Facebook', instagram:'Instagram', threads:'Threads', tiktok:'TikTok', x:'X'};
+const POOL_PLAT = {facebook:'Facebook', instagram:'Instagram', threads:'Threads', tiktok:'TikTok', youtube:'YouTube', x:'X'};
 const POOL_STATUS = {pending:'Menunggu', processing:'Mengirim', sent:'Terkirim', failed:'Gagal', cancelled:'Dibatalkan'};
 const POOL_X_MAX = 280;
 
@@ -7496,7 +7497,7 @@ function poolSchAccounts(){
   const have = new Set(POOL.accounts.map(a=>a.platform));
   const missing = SOC_ORDER.filter(k=>!have.has(k));
   poolEl('schd-warn').innerHTML = missing.length
-    ? `<div class="schd-warn"><span>⚠ Belum ada akun <b>${missing.map(k=>esc(SOC_PLAT[k].short)).join(', ')}</b> yang terhubung.${missing.some(k=>k!=='facebook'&&k!=='instagram'&&k!=='threads'&&k!=='x'&&k!=='tiktok') ? ' Platform ini belum didukung server untuk publish.' : ''}</span>${sup ? '<button class="btn btn-s btn-sm" onclick="poolCloseSch();openSocialPage()">+ Hubungkan / kelola akun</button>' : ''}</div>`
+    ? `<div class="schd-warn"><span>⚠ Belum ada akun <b>${missing.map(k=>esc(SOC_PLAT[k].short)).join(', ')}</b> yang terhubung.${missing.some(k=>k!=='facebook'&&k!=='instagram'&&k!=='threads'&&k!=='x'&&k!=='tiktok'&&k!=='youtube') ? ' Platform ini belum didukung server untuk publish.' : ''}</span>${sup ? '<button class="btn btn-s btn-sm" onclick="poolCloseSch();openSocialPage()">+ Hubungkan / kelola akun</button>' : ''}</div>`
     : '';
 }
 const poolChecked = () => [...document.querySelectorAll('#pool-sch-acc input:checked')];
@@ -7589,7 +7590,7 @@ async function poolCancel(id){ try{ await poolApi('api/social.php?a=cancel', {js
 // Menu ketiga: ambil video dari link (Instagram Reels / TikTok / YouTube Shorts) → Edit (judul & thumbnail + musik) → Proses Video.
 // Unduhan & render dikerjakan server (api/recreate.php: yt-dlp + ffmpeg, berjalan di latar belakang); browser hanya memantau.
 // Editor "Judul & Thumbnail" adalah kartu yang sama dengan menu Generated Video (dipindah ke langkah Edit), dengan frame
-// video sumber sebagai latar. Hasil render disimpan sementara di server dan dihapus otomatis setelah 3 hari; video sumbernya setelah 30 jam.
+// video sumber sebagai latar. Hasil render disimpan sementara di server dan dihapus otomatis setelah 3 hari; video sumbernya setelah 6 jam.
 const RC = {src:null, tmr:0, themes:[], themesFor:null, themeBusy:false, themed:null, pick:-1, fv:null, fvId:null, frameT:1, frameOf:null, frameTok:0, frameTmr:0,
             view:'cover', job:null, jobTmr:0, out:null, active:false, prevTheme:null, prevTitle:'', title:'', tools:null};
 window.RC = RC;
@@ -7633,7 +7634,7 @@ function rcToolsNote(){
   else{ if(!t.ffmpeg || !t.ffprobe) miss.push('ffmpeg/ffprobe belum terpasang'); if(!t.ytdlp) miss.push('yt-dlp belum terpasang (unduh dari link tidak bisa; unggah file masih bisa)') }
   e.style.display = miss.length ? '' : 'none';
   e.textContent = miss.length ? '⚠ Server belum siap: ' + miss.join('; ') + '. Lihat bagian "Recreate Video" di dokumentasi.' : '';
-  const lim = rcEl('rc-limits'); if(lim) lim.textContent = `Maksimal ${t.max_minutes} menit dan ${t.max_mb} MB per video. Video sumber disimpan sementara dan dihapus otomatis setelah ${t.ttl_src_hours || 30} jam.`;
+  const lim = rcEl('rc-limits'); if(lim) lim.textContent = `Maksimal ${t.max_minutes} menit dan ${t.max_mb} MB per video. Video sumber disimpan sementara dan dihapus otomatis setelah ${t.ttl_src_hours || 6} jam.`;
 }
 function rcStep(n){
   if(n === 1) rcRenderSrc();
@@ -8022,8 +8023,8 @@ async function rcToPool(id, btn){
 
 // ══ ING: HALAMAN KHUSUS — AKUN SOSIAL (hubungkan akun + daftarnya) ══
 let EXTRA_PAGE = null;      // 'soc' | 'sch' | 'set' | null — halaman khusus di luar pipeline
-const SOC = {accounts:[], filter:'all', pick:null, igLogin:false, threadsLogin:false, xLogin:false, tiktokLogin:false};
-const SOC_ORDER = ['facebook','instagram','tiktok','threads','x'];
+const SOC = {accounts:[], filter:'all', pick:null, igLogin:false, threadsLogin:false, xLogin:false, tiktokLogin:false, ytLogin:false};
+const SOC_ORDER = ['facebook','instagram','tiktok','youtube','threads','x'];
 const SOC_PLAT = {
   facebook: {label:'Facebook Page', short:'Facebook',  bg:'#1877f2', oauth:'facebook',
              desc:'Foto, carousel, dan video ke sebuah Halaman Facebook. Boleh pilih beberapa halaman.'},
@@ -8031,6 +8032,8 @@ const SOC_PLAT = {
              desc:'Reels, foto, dan carousel ke akun Instagram Professional yang tertaut ke Page.'},
   tiktok:   {label:'TikTok',        short:'TikTok',    bg:'linear-gradient(135deg,#25f4ee,#fe2c55)', oauth:'tiktok',
              desc:'Video dan foto/carousel ke akun TikTok (Direct Post). Selama app TikTok belum lolos audit, semua post tampil privat.'},
+  youtube:  {label:'YouTube',       short:'YouTube',   bg:'#ff0000', oauth:'youtube',
+             desc:'Video (Shorts atau panjang) ke channel YouTube. Judul diambil dari baris pertama caption. Foto/carousel tidak didukung YouTube.'},
   threads:  {label:'Threads',       short:'Threads',   bg:'#101010', oauth:'threads',
              desc:'Teks, foto, carousel, dan video ke profil Threads. Login langsung dengan akun Threads — tidak perlu Facebook Page.'},
   x:        {label:'X (Twitter)',   short:'X',         bg:'#0a0a0a', oauth:'x',
@@ -8042,6 +8045,7 @@ const SOC_ICON = {
   facebook:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.101 23.691v-7.98H6.627v-3.667h2.474v-1.58c0-4.085 1.848-5.978 5.858-5.978.401 0 .955.042 1.468.103a8.68 8.68 0 0 1 1.141.195v3.325a8.623 8.623 0 0 0-.653-.036 26.805 26.805 0 0 0-.733-.009c-.707 0-1.259.096-1.675.309a1.686 1.686 0 0 0-.679.622c-.258.42-.374.995-.374 1.752v1.297h3.919l-.386 2.103-.287 1.564h-3.246v8.245C19.396 23.238 24 18.179 24 12.044c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.628 3.874 10.35 9.101 11.647Z"/></svg>',
   instagram:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7.0301.084c-1.2768.0602-2.1487.264-2.911.5634-.7888.3075-1.4575.72-2.1228 1.3877-.6652.6677-1.075 1.3368-1.3802 2.127-.2954.7638-.4956 1.6365-.552 2.914-.0564 1.2775-.0689 1.6882-.0626 4.947.0062 3.2586.0206 3.6671.0825 4.9473.061 1.2765.264 2.1482.5635 2.9107.308.7889.72 1.4573 1.388 2.1228.6679.6655 1.3365 1.0743 2.1285 1.38.7632.295 1.6361.4961 2.9134.552 1.2773.056 1.6884.069 4.9462.0627 3.2578-.0062 3.668-.0207 4.9478-.0814 1.28-.0607 2.147-.2652 2.9098-.5633.7889-.3086 1.4578-.72 2.1228-1.3881.665-.6682 1.0745-1.3378 1.3795-2.1284.2957-.7632.4966-1.636.552-2.9124.056-1.2809.0692-1.6898.063-4.948-.0063-3.2583-.021-3.6668-.0817-4.9465-.0607-1.2797-.264-2.1487-.5633-2.9117-.3084-.7889-.72-1.4568-1.3876-2.1228C21.2982 1.33 20.628.9208 19.8378.6165 19.074.321 18.2017.1197 16.9244.0645 15.6471.0093 15.236-.005 11.977.0014 8.718.0076 8.31.0215 7.0301.0839m.1402 21.6932c-1.17-.0509-1.8053-.2453-2.2287-.408-.5606-.216-.96-.4771-1.3819-.895-.422-.4178-.6811-.8186-.9-1.378-.1644-.4234-.3624-1.058-.4171-2.228-.0595-1.2645-.072-1.6442-.079-4.848-.007-3.2037.0053-3.583.0607-4.848.05-1.169.2456-1.805.408-2.2282.216-.5613.4762-.96.895-1.3816.4188-.4217.8184-.6814 1.3783-.9003.423-.1651 1.0575-.3614 2.227-.4171 1.2655-.06 1.6447-.072 4.848-.079 3.2033-.007 3.5835.005 4.8495.0608 1.169.0508 1.8053.2445 2.228.408.5608.216.96.4754 1.3816.895.4217.4194.6816.8176.9005 1.3787.1653.4217.3617 1.056.4169 2.2263.0602 1.2655.0739 1.645.0796 4.848.0058 3.203-.0055 3.5834-.061 4.848-.051 1.17-.245 1.8055-.408 2.2294-.216.5604-.4763.96-.8954 1.3814-.419.4215-.8181.6811-1.3783.9-.4224.1649-1.0577.3617-2.2262.4174-1.2656.0595-1.6448.072-4.8493.079-3.2045.007-3.5825-.006-4.848-.0608M16.953 5.5864A1.44 1.44 0 1 0 18.39 4.144a1.44 1.44 0 0 0-1.437 1.4424M5.8385 12.012c.0067 3.4032 2.7706 6.1557 6.173 6.1493 3.4026-.0065 6.157-2.7701 6.1506-6.1733-.0065-3.4032-2.771-6.1565-6.174-6.1498-3.403.0067-6.156 2.771-6.1496 6.1738M8 12.0077a4 4 0 1 1 4.008 3.9921A3.9996 3.9996 0 0 1 8 12.0077"/></svg>',
   tiktok:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>',
+  youtube:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>',
   threads:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12.186 24h-.007c-3.581-.024-6.334-1.205-8.184-3.509C2.35 18.44 1.5 15.586 1.472 12.01v-.017c.03-3.579.879-6.43 2.525-8.482C5.845 1.205 8.6.024 12.18 0h.014c2.746.02 5.043.725 6.826 2.098 1.677 1.29 2.858 3.13 3.509 5.467l-2.04.569c-1.104-3.96-3.898-5.984-8.304-6.015-2.91.022-5.11.936-6.54 2.717C4.307 6.504 3.616 8.914 3.589 12c.027 3.086.718 5.496 2.057 7.164 1.43 1.783 3.631 2.698 6.54 2.717 2.623-.02 4.358-.631 5.8-2.045 1.647-1.613 1.618-3.593 1.09-4.798-.31-.71-.873-1.3-1.634-1.75-.192 1.352-.622 2.446-1.284 3.272-.886 1.102-2.14 1.704-3.73 1.79-1.202.065-2.361-.218-3.259-.801-1.063-.689-1.685-1.74-1.752-2.964-.065-1.19.408-2.285 1.33-3.082.88-.76 2.119-1.207 3.583-1.291a13.853 13.853 0 0 1 3.02.142c-.126-.742-.375-1.332-.75-1.757-.513-.586-1.308-.883-2.359-.89h-.029c-.844 0-1.992.232-2.721 1.32L7.734 7.847c.98-1.454 2.568-2.256 4.478-2.256h.044c3.194.02 5.097 1.975 5.287 5.388.108.046.216.094.321.142 1.49.7 2.58 1.761 3.154 3.07.797 1.82.871 4.79-1.548 7.158-1.85 1.81-4.094 2.628-7.277 2.65Zm1.003-11.69c-.242 0-.487.007-.739.021-1.836.103-2.98.946-2.916 2.143.067 1.256 1.452 1.839 2.784 1.767 1.224-.065 2.818-.543 3.086-3.71a10.5 10.5 0 0 0-2.215-.221z"/></svg>',
   x:'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></svg>'
 };
@@ -8068,7 +8072,7 @@ async function socLoad(){
   box.innerHTML = '<div class="soc-empty">Memuat akun…</div>';
   try{
     const ar = await poolApi('api/social.php?a=accounts');
-    SOC.accounts = ar.accounts || []; SOC.igLogin = !!ar.ig_login; SOC.threadsLogin = !!ar.threads_login; SOC.xLogin = !!ar.x_login; SOC.tiktokLogin = !!ar.tiktok_login;
+    SOC.accounts = ar.accounts || []; SOC.igLogin = !!ar.ig_login; SOC.threadsLogin = !!ar.threads_login; SOC.xLogin = !!ar.x_login; SOC.tiktokLogin = !!ar.tiktok_login; SOC.ytLogin = !!ar.youtube_login;
   }catch(e){
     SOC.accounts = [];
     box.innerHTML = `<div class="soc-empty">Gagal memuat akun: ${esc(e.message)}</div>`;
@@ -8262,15 +8266,16 @@ function socRenderConnect(){
   document.getElementById('soc-connect').innerHTML = keys.map(k=>{
     const p = SOC_PLAT[k]; if(!p) return '';
     const n = SOC.accounts.filter(a=>a.platform === k).length;
-    const soon = !p.oauth, thOff = k === 'threads' && !SOC.threadsLogin, xOff = k === 'x' && !SOC.xLogin, ttOff = k === 'tiktok' && !SOC.tiktokLogin;
+    const soon = !p.oauth, thOff = k === 'threads' && !SOC.threadsLogin, xOff = k === 'x' && !SOC.xLogin, ttOff = k === 'tiktok' && !SOC.tiktokLogin, ytOff = k === 'youtube' && !SOC.ytLogin;
     const act = soon
       ? '<button class="btn btn-s btn-sm" disabled>Segera</button>'
       : thOff ? '<button class="btn btn-s btn-sm" disabled title="Isi threads_app_id & threads_app_secret di app/config.php">Belum dikonfigurasi</button>'
       : xOff ? '<button class="btn btn-s btn-sm" disabled title="Isi client_id & client_secret di config/platforms/twitter.json">Belum dikonfigurasi</button>'
       : ttOff ? '<button class="btn btn-s btn-sm" disabled title="Isi client_key & client_secret di config/platforms/tiktok.json">Belum dikonfigurasi</button>'
+      : ytOff ? '<button class="btn btn-s btn-sm" disabled title="Isi client_id & client_secret di config/platforms/youtube.json">Belum dikonfigurasi</button>'
       : (sup
           ? `<button class="btn btn-p btn-sm" onclick="socConnect('${p.oauth}')">+ Hubungkan</button>`
-            + (n > 0 ? `<button class="btn btn-s btn-sm" onclick="socConnect('${p.oauth}', true)" title="Ambil lagi daftar ${(k === 'instagram' || k === 'threads' || k === 'x' || k === 'tiktok') ? 'akun' : 'halaman'} dari ${esc(p.label)} untuk menambah yang lain">${(k === 'instagram' || k === 'threads' || k === 'x' || k === 'tiktok') ? '+ Tambah Akun' : '+ Tambah Page'}</button>` : '')
+            + (n > 0 ? `<button class="btn btn-s btn-sm" onclick="socConnect('${p.oauth}', true)" title="Ambil lagi daftar ${(k === 'instagram' || k === 'threads' || k === 'x' || k === 'tiktok' || k === 'youtube') ? 'akun' : 'halaman'} dari ${esc(p.label)} untuk menambah yang lain">${(k === 'instagram' || k === 'threads' || k === 'x' || k === 'tiktok' || k === 'youtube') ? '+ Tambah Akun' : '+ Tambah Page'}</button>` : '')
           : '<button class="btn btn-s btn-sm" disabled>Hanya Admin</button>');
     return `<div class="soc-tile${n ? ' live' : ''}${soon ? ' soon' : ''}">
       <div class="soc-tile-h">${socIcon(k, 'lg')}
@@ -8717,6 +8722,8 @@ if(AUTH) schBadgeLoad();   // isi lencana jumlah jadwal menunggu
     'th-gagal':'Gagal menghubungkan Threads' + (q.get('m') ? ': ' + q.get('m') : '.') + ((q.get('m')||'').indexOf('[langkah 1') >= 0 ? ' Pastikan redirect URI di Meta (Use case Threads API → Settings) persis sama dengan yang dikirim studio (buka api/oauth.php?p=threads&uri=1 untuk melihatnya).' : ' Pastikan akun Threads itu sudah jadi Threads Tester di app dan undangannya sudah diterima.'),
     x:'✓ X' + (q.get('u') ? ' @' + q.get('u') : '') + ' terhubung. Akun muncul di daftar Akun Sosial.',
     'x-gagal':'Gagal menghubungkan X' + (q.get('m') ? ': ' + q.get('m') : '.') + ((q.get('m')||'').indexOf('[langkah 1') >= 0 ? ' Pastikan Callback URI di X Developer Portal persis sama dengan yang dikirim studio (buka api/oauth.php?p=x&uri=1 untuk melihatnya) dan app diatur sebagai Web App (confidential client).' : ''),
+    youtube:'✓ YouTube' + (q.get('u') ? ' ' + q.get('u') : '') + ' terhubung. Channel muncul di daftar Akun Sosial.',
+    'youtube-gagal':'Gagal menghubungkan YouTube' + (q.get('m') ? ': ' + q.get('m') : '.') + ((q.get('m')||'').indexOf('[langkah 1') >= 0 ? ' Pastikan Authorized redirect URI di Google Cloud Console persis sama dengan yang dikirim studio (buka api/oauth.php?p=youtube&uri=1 untuk melihatnya), YouTube Data API v3 sudah diaktifkan, dan akun kamu terdaftar sebagai Test user bila app masih mode Testing.' : ''),
     tiktok:'✓ TikTok' + (q.get('u') ? ' @' + q.get('u') : '') + ' terhubung. Akun muncul di daftar Akun Sosial.',
     'tiktok-gagal':'Gagal menghubungkan TikTok' + (q.get('m') ? ': ' + q.get('m') : '.') + ((q.get('m')||'').indexOf('[langkah 1') >= 0 ? ' Pastikan Redirect URI di TikTok Developer Portal (Login Kit) persis sama dengan yang dikirim studio (buka api/oauth.php?p=tiktok&uri=1 untuk melihatnya), dan Content Posting API sudah ditambahkan ke app.' : ''),
     'tanpa-page':'Login Facebook berhasil, tetapi tidak ada Page yang bisa diakses akun itu.',
@@ -8726,7 +8733,7 @@ if(AUTH) schBadgeLoad();   // isi lencana jumlah jadwal menunggu
   const igU = q.get('u'), igM = q.get('m');
   q.delete('social'); q.delete('u'); q.delete('m'); history.replaceState(null, '', location.pathname + (q.toString() ? '?'+q : '') + location.hash);
   // 'pilih-*' = OAuth sukses, daftar halaman menunggu dipilih → buka halaman Akun Sosial (panel pilih muncul sendiri)
-  if(/^(pilih-facebook|pilih-instagram|facebook|instagram|threads|th-gagal|x|x-gagal|tiktok|tiktok-gagal|tanpa-page|tanpa-ig|ig-bukan-pro|ig-gagal|ditolak)$/.test(r)) setTimeout(()=>openSocialPage(), 300);
+  if(/^(pilih-facebook|pilih-instagram|facebook|instagram|threads|th-gagal|x|x-gagal|tiktok|tiktok-gagal|youtube|youtube-gagal|tanpa-page|tanpa-ig|ig-bukan-pro|ig-gagal|ditolak)$/.test(r)) setTimeout(()=>openSocialPage(), 300);
   if(M[r]) setTimeout(()=>alert(M[r]), 400);
 })();
 applyInbox();   // kiriman dari Analisaas (bila ada)

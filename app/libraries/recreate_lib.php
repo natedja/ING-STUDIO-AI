@@ -4,12 +4,12 @@ declare(strict_types=1);
 // Tanpa tabel database: tiap sumber / hasil render punya satu folder di storage/recreate/ berisi meta.json + berkasnya.
 //   storage/recreate/src/<id>/   video.<ext>, video.info.json, dl.log, dl.rc, music.<ext>, music.json, meta.json
 //   storage/recreate/out/<id>/   out.mp4, thumb.jpg, overlay.png, cover.jpg, prog.txt, render.log, render.rc, meta.json
-// Hasil render dihapus otomatis setelah RC_TTL (3 hari); video sumber (hasil unduh/unggah) lebih cepat: RC_TTL_SRC (30 jam). Proses berat (unduh & render) berjalan di latar belakang
+// Hasil render dihapus otomatis setelah RC_TTL (3 hari); video sumber (hasil unduh/unggah) lebih cepat: RC_TTL_SRC (6 jam). Proses berat (unduh & render) berjalan di latar belakang
 // (nohup); studio memantaunya dengan polling. Butuh exec() aktif, ffmpeg + ffprobe, dan yt-dlp untuk unduhan dari link.
 // Kunci opsional di app/config.php: ytdlp_bin, ffmpeg_bin, ffprobe_bin, ytdlp_cookies, recreate_max_mb, recreate_max_minutes, recreate_out_max_mb.
 
 const RC_TTL       = 3 * 86400;        // hasil render (storage/recreate/out)
-const RC_TTL_SRC   = 30 * 3600;        // video sumber + musiknya (storage/recreate/src)
+const RC_TTL_SRC   = 6 * 3600;         // video sumber + musiknya (storage/recreate/src)
 const RC_LOGO      = APP_DIR . '/assets/ioto-logo.png';     // logo iotomagz kanan-atas (PNG transparan 1080x1920)
 const RC_LOGO_BOX  = ['x' => 688, 'y' => 84, 'w' => 392, 'h' => 190];   // letak logo di PNG itu (sama dengan IOTO_SRC.top di studio.html)
 const RC_BUMPER    = APP_DIR . '/assets/ioto-bumper.mp4';   // bumper out iotomagz (1080x1920, 5 dtk, tanpa audio)
@@ -529,7 +529,7 @@ function rc_delete(string $id, string $user): bool {
     rc_rmdir((string)rc_path($id));
     return true;
 }
-/** Hapus video sumber yang lebih tua dari 30 jam dan hasil render yang lebih tua dari 3 hari (semua pengguna). Dipanggil cron dan saat daftar dibuka. */
+/** Hapus video sumber yang lebih tua dari 6 jam dan hasil render yang lebih tua dari 3 hari (semua pengguna). Dipanggil cron dan saat daftar dibuka. */
 function rc_purge(): int {
     $n = 0; $now = time();
     foreach (['src', 'out'] as $k) foreach (glob(rc_root() . "/$k/{$k}_*", GLOB_ONLYDIR) ?: [] as $d) {

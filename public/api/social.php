@@ -51,6 +51,7 @@ try {
             'ig_login' => ($c['ig_app_id'] ?? '') !== '' && ($c['ig_app_secret'] ?? '') !== '',   // true → Instagram dihubungkan langsung (tanpa Facebook Page)
             'threads_login' => ($c['threads_app_id'] ?? '') !== '' && ($c['threads_app_secret'] ?? '') !== '',   // true → tombol Hubungkan Threads aktif
             'x_login' => ($c['x_client_id'] ?? '') !== '' && ($c['x_client_secret'] ?? '') !== '',   // true → tombol Hubungkan X aktif
+            'youtube_login' => ($c['yt_client_id'] ?? '') !== '' && ($c['yt_client_secret'] ?? '') !== '',   // true → tombol Hubungkan YouTube aktif
             'tiktok_login' => ($c['tiktok_client_key'] ?? '') !== '' && ($c['tiktok_client_secret'] ?? '') !== '',   // true → tombol Hubungkan TikTok aktif
         ]);
     }

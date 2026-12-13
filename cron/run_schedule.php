@@ -11,8 +11,8 @@ require APP_DIR . '/social_lib.php';
 $r = social_run_due();
 echo date('c'), " checked={$r['checked']} sent={$r['sent']} failed={$r['failed']} requeued={$r['requeued']}\n";
 
-// Sekali per jam: hapus video sumber Recreate Video yang lewat 30 jam & hasil render yang lewat 3 hari (storage/recreate/).
-if ((int)date('i') === 0) {
+// Tiap 10 menit: hapus video sumber Recreate Video yang lewat 6 jam & hasil render yang lewat 3 hari (storage/recreate/).
+if ((int)date('i') % 10 === 0) {
     try { require_once APP_DIR . '/libraries/recreate_lib.php'; echo date('c'), ' recreate purged=', rc_purge(), "\n"; }
     catch (Throwable $e) { echo date('c'), ' recreate purge error: ', $e->getMessage(), "\n"; }
 }

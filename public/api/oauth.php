@@ -6,6 +6,7 @@ declare(strict_types=1);
 //                                config/platforms/instagram.json). Tidak perlu Facebook Page, dan memakai sesi Instagram di browser.
 //                                Tambahan &switch=1 memaksa layar login ulang supaya bisa memilih akun Instagram lain.
 //   ?p=instagram&fb=1          → cara lama: lewat Login Facebook + Page yang tertaut (cadangan).
+//   ?p=x | ?p=tiktok | ?p=youtube → X (OAuth 2.0 PKCE), TikTok (Login Kit), YouTube (Login Google). Tambah &uri=1 untuk melihat redirect_uri persis yang dikirim.
 //   ?p=threads                 → Threads LANGSUNG (butuh app_id & app_secret di config/platforms/threads.json).
 //                                Cek URI persis yang dikirim: /api/oauth.php?p=threads&uri=1
 // redirect_uri: Facebook → .../api/oauth.php?p=facebook ; Login Instagram → .../api/oauth.php (tanpa query).
@@ -48,6 +49,42 @@ if (!isset($_GET['code']) && !isset($_GET['error'])) {
             'response_type' => 'code',
             'state'         => $_SESSION['social_state'],
         ]));
+        exit;
+    }
+    if ($p === 'x' || $p === 'tiktok' || $p === 'youtube') {
+        $info = [
+            'x'       => ['X',       'x_enabled',      'x_redirect_uri',      'config/platforms/twitter.json (client_id & client_secret)', 'X Developer Portal → app → User authentication settings → Callback URI',   $c['x_client_id'] ?? ''],
+            'tiktok'  => ['TikTok',  'tiktok_enabled', 'tiktok_redirect_uri', 'config/platforms/tiktok.json (client_key & client_secret)', 'TikTok Developer Portal → Login Kit → Redirect URI',                    $c['tiktok_client_key'] ?? ''],
+            'youtube' => ['YouTube', 'yt_enabled',     'yt_redirect_uri',     'config/platforms/youtube.json (client_id & client_secret)', 'Google Cloud Console → Credentials → OAuth client → Authorized redirect URIs', $c['yt_client_id'] ?? ''],
+        ][$p];
+        [$label, $enabledFn, $uriFn, $cfgFile, $where, $cid] = $info;
+        if (!$enabledFn()) { http_response_code(500); exit("Kredensial $label belum diisi di $cfgFile."); }
+        if (($_GET['uri'] ?? '') === '1') {   // bantuan: tampilkan URI persis yang dikirim
+            header('Content-Type: text/plain; charset=utf-8');
+            exit("redirect_uri yang dikirim ke $label (daftarkan PERSIS ini di $where):\n\n" . $uriFn() . "\n\nClient ID / key yang dipakai: $cid\n");
+        }
+        $_SESSION['social_state']    = bin2hex(random_bytes(16));
+        $_SESSION['social_platform'] = $p;
+        if ($p === 'x') {
+            [$ver, $chal] = x_pkce();
+            $_SESSION['social_flow'] = 'xl'; $_SESSION['social_pkce'] = $ver;
+            header('Location: ' . SOCIAL_X_AUTH . '?' . http_build_query([
+                'response_type' => 'code', 'client_id' => $c['x_client_id'], 'redirect_uri' => x_redirect_uri(),
+                'scope' => SOCIAL_X_SCOPES, 'state' => $_SESSION['social_state'],
+                'code_challenge' => $chal, 'code_challenge_method' => 'S256']));
+        } elseif ($p === 'tiktok') {
+            $_SESSION['social_flow'] = 'ttl';
+            header('Location: ' . SOCIAL_TIKTOK_AUTH . '?' . http_build_query([
+                'client_key' => $c['tiktok_client_key'], 'scope' => SOCIAL_TIKTOK_SCOPES, 'response_type' => 'code',
+                'redirect_uri' => tiktok_redirect_uri(), 'state' => $_SESSION['social_state']]));
+        } else {
+            $_SESSION['social_flow'] = 'ytl';
+            // offline + consent → Google selalu memberi refresh token; select_account → bisa memilih akun/channel lain
+            header('Location: ' . SOCIAL_YT_AUTH . '?' . http_build_query([
+                'client_id' => $c['yt_client_id'], 'redirect_uri' => yt_redirect_uri(), 'response_type' => 'code',
+                'scope' => SOCIAL_YT_SCOPES, 'access_type' => 'offline', 'prompt' => 'consent select_account',
+                'state' => $_SESSION['social_state']]));
+        }
         exit;
     }
     if (!isset(OAUTH_SCOPES[$p])) { http_response_code(400); exit('Platform belum didukung.'); }
@@ -93,9 +130,27 @@ $state = (string)($_SESSION['social_state'] ?? '');
 $plat  = (string)($_SESSION['social_platform'] ?? 'facebook');
 $flow  = (string)($_SESSION['social_flow'] ?? 'fb');
 unset($_SESSION['social_state'], $_SESSION['social_platform'], $_SESSION['social_flow']);
-if (!isset(OAUTH_SCOPES[$plat]) && $plat !== 'threads') $plat = 'facebook';
+if (!isset(OAUTH_SCOPES[$plat]) && !in_array($plat, ['threads', 'x', 'tiktok', 'youtube'], true)) $plat = 'facebook';
 if ($state === '' || !hash_equals($state, (string)($_GET['state'] ?? ''))) { http_response_code(400); exit('State tidak valid. Ulangi dari studio.'); }
 if (isset($_GET['error'])) { header('Location: /?social=ditolak'); exit; }
+
+// 2-login langsung (X, TikTok, YouTube): satu akun per login, langsung disimpan.
+if (in_array($flow, ['xl', 'ttl', 'ytl'], true) && in_array($plat, ['x', 'tiktok', 'youtube'], true)) {
+    $verifier = (string)($_SESSION['social_pkce'] ?? ''); unset($_SESSION['social_pkce']);
+    try {
+        $code = (string)($_GET['code'] ?? '');
+        if ($code === '') throw new RuntimeException('kode otorisasi tidak diterima');
+        if ($plat === 'x')            { $acc = x_login_exchange($code, $verifier); $api = 'x';  $dbp = 'x'; }
+        elseif ($plat === 'tiktok')   { $acc = tiktok_login_exchange($code);       $api = 'tt'; $dbp = 'tiktok'; }
+        else                          { $acc = yt_login_exchange($code);           $api = 'yt'; $dbp = 'youtube'; }
+        social_upsert_account($dbp, $acc['id'], $plat === 'youtube' ? $acc['username'] : '@' . $acc['username'], $acc['token'], (string)$me['username'], $api, $acc['exp']);
+        header('Location: /?social=' . $plat . '&u=' . rawurlencode($acc['username']));
+    } catch (Throwable $e) {
+        Logger::error("oauth $plat: " . $e->getMessage());
+        header('Location: /?social=' . $plat . '-gagal&m=' . rawurlencode(substr($e->getMessage(), 0, 1000)));
+    }
+    exit;
+}
 
 // 2-threads) Login Threads: satu akun per login, langsung disimpan.
 if ($flow === 'thl' && $plat === 'threads') {
